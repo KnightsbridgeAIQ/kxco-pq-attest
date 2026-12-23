@@ -15,7 +15,7 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { mlDsa, mlDsa87, fingerprint } from 'kxco-post-quantum'
 import { FAILURE } from 'kxco-pq-network'
 import {
@@ -83,8 +83,8 @@ function flipByte(b64, at) {
   return bytes.toString('base64url')
 }
 
-test('the harness fails a property that is false', () => {
-  assert.throws(() => fc.assert(fc.property(fc.integer(), (n) => n + 1 === n), { numRuns: 10 }))
+test('the harness fails a property that is false', async () => {
+  await assert.rejects(fc.assert(fc.property(fc.integer(), (n) => n + 1 === n), { numRuns: 10 }))
 })
 
 test('version 2: any payload round-trips through attest and verify, byte for byte, and only under its own key', async () => {
@@ -303,8 +303,8 @@ test('verify fails closed on any envelope it did not sign, whatever its field ty
   }), { numRuns: 500 })
 })
 
-test('verify refuses what it cannot honour offline, for any input, with its own error', () => {
-  fc.assert(fc.property(fc.jsonValue(), fc.constantFrom('live', 'both'), (env, ask) => {
+test('verify refuses what it cannot honour offline, for any input, with its own error', async () => {
+  await fc.assert(fc.property(fc.jsonValue(), fc.constantFrom('live', 'both'), (env, ask) => {
     const opts = ask === 'live' ? { mode: 'anchored+live' } : { requireBoth: true }
     try {
       verify(env, signer.publicKey, opts)
