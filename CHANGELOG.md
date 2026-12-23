@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.3 (2026-12-23)
+
+Dependencies. No change to the API or its behaviour.
+
+- **`kxco-post-quantum` floor moves from `^1.15.0` to `^1.16.2`.** 1.16.1 refuses to sign with a `pqKid` that is not its key's fingerprint, and 1.16.2 takes `@noble/post-quantum` 0.8.1 through the NIST ACVP gate. With the floor raised, this package can no longer be installed beside an older core.
+- **`kxco-pq-network` floor moves from `^1.2.1` to `^1.2.3`**, the release with the same core floor.
+- **`fast-check` 4.11.1 to 5.0.1 (development only).** In 5.0, `fc.assert` returns a promise and the default export is gone. `test/property.test.js` now imports the namespace and awaits every assertion; without that, a property that failed would have passed unnoticed. The harness self-test, which requires a false property to fail, now awaits the rejection.
+- **CI.** `github/codeql-action/upload-sarif` moves to its current pinned commit.
+
 ## 2.3.2 (2026-12-20)
 
 Dependencies. No source file changed and the API is the same.
